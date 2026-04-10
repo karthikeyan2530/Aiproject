@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<!-- 
+  Page Name: Market Lens - International Market Entry AI
+  Stack: HTML5, Tailwind CSS, Vanilla JS
+  Features: Dark/Light Mode, Smooth Scroll, On-Scroll Animations, AI Analysis Simulator, Pricing, FAQ, Contact
+  Color Palette: Primary (#ff6b1a), Secondary (#0d0d0f), Accent (#ffffff)
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Lens | Test Before You Launch</title>
+    <meta name="description" content="AI-driven market entry analysis for beauty, fragrance, and wellness brands.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6b1a',
+                        darkBg: '#0d0d0f',
+                        darkCard: '#16161a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(255, 107, 26, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 107, 26, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #ff6b1a, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #ff6b1a; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-white dark:bg-darkBg text-slate-900 dark:text-white font-sans transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 border-b border-slate-200 dark:border-white/10 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white font-bold">M</div>
+                    <span class="text-xl font-bold tracking-tighter uppercase">Market<span class="text-primary">Lens</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <a href="#home" class="hover:text-primary transition-colors">Home</a>
+                    <a href="#product" class="hover:text-primary transition-colors">Product</a>
+                    <a href="#how-it-works" class="hover:text-primary transition-colors">How It Works</a>
+                    <a href="#pricing" class="hover:text-primary transition-colors">Pricing</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+                        <i class="bi bi-moon-stars-fill dark:hidden"></i>
+                        <i class="bi bi-sun-fill hidden dark:inline"></i>
+                    </button>
+                    <a href="#product" class="bg-primary hover:bg-orange-600 text-white px-5 py-2 rounded-full transition-all transform hover:scale-105">Analyze Now</a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="mobile-menu-btn" class="text-2xl"><i class="bi bi-list"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 w-full bg-white dark:bg-darkBg border-b border-white/10 p-4 space-y-4 shadow-xl">
+            <a href="#home" class="block text-lg font-medium">Home</a>
+            <a href="#product" class="block text-lg font-medium">Product</a>
+            <a href="#how-it-works" class="block text-lg font-medium">How It Works</a>
+            <a href="#pricing" class="block text-lg font-medium">Pricing</a>
+            <a href="#contact" class="block text-lg font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="fade-in inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-bold uppercase tracking-widest mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                Focused on high-growth beauty markets
+            </div>
+            <h1 class="fade-in text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Don't launch in the dark. <br>
+                <span class="gradient-text">See your future market.</span>
+            </h1>
+            <p class="fade-in text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-10">
+                Stop guessing. Market Lens uses deep cultural AI to tell you if your beauty or wellness brand will thrive or crash in a new territory before you spend a dime on logistics.
+            </p>
+            <div class="fade-in flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#product" class="w-full sm:w-auto bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-600 transition-all flex items-center justify-center gap-2">
+                    Start Your Analysis <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#how-it-works" class="w-full sm:w-auto border border-slate-300 dark:border-white/20 px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
+                    See How It Works
+                </a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="fade-in mt-20 pt-10 border-t border-slate-200 dark:border-white/10">
+                <p class="text-sm font-semibold uppercase tracking-widest text-slate-400 mb-8">Trusted by expanding brands</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale hover:grayscale-0 transition-all">
+                    <span class="text-2xl font-bold">LUMINA</span>
+                    <span class="text-2xl font-bold">VÉRY</span>
+                    <span class="text-2xl font-bold">PUREBIO</span>
+                    <span class="text-2xl font-bold">OASIS</span>
+                    <span class="text-2xl font-bold">AURA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Analysis Interface -->
+    <section id="product" class="py-20 bg-slate-50 dark:bg-black/40">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Run Your First Lens</h2>
+                <p class="text-slate-500 dark:text-slate-400">Input your product details to simulate a market entry analysis.</p>
+            </div>
+
+            <div class="bg-white dark:bg-darkCard rounded-2xl border border-slate-200 dark:border-white/10 p-6 md:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-400">Product Category</label>
+                        <select id="cat-select" class="w-full bg-slate-100 dark:bg-darkBg border-none rounded-lg p-4 focus:ring-2 focus:ring-primary outline-none">
+                            <option>Fragrance & Scent</option>
+                            <option>Skincare / Beauty</option>
+                            <option>Wellness & Supplements</option>""
+                        </select>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-400">Target Market</label>
+                        <select id="market-select" class="w-full bg-slate-100 dark:bg-darkBg border-none rounded-lg p-4 focus:ring-2 focus:ring-primary outline-none">
+                            <option>South Korea</option>
+                            <option>Japan</option>
+                            <option>United Arab Emirates</option>
+                            <option>Brazil</option>
+                            <option>Germany</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="space-y-4 mb-8">
+                    <label class="block text-sm font-bold uppercase tracking-wider text-slate-400">Key Value Proposition</label>
+                    <textarea id="prop-text" rows="3" class="w-full bg-slate-100 dark:bg-darkBg border-none rounded-lg p-4 focus:ring-2 focus:ring-primary outline-none" placeholder="e.g. Eco-friendly luxury fragrance inspired by Nordic forests..."></textarea>
+                </div>
+                <button onclick="simulateAnalysis()" id="analyze-btn" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-[0_0_20px_rgba(255,107,26,0.4)] transition-all flex items-center justify-center gap-3">
+                    Analyze Market Entry
+                </button>
+
+                <!-- Results Simulator (Hidden by default) -->
+                <div id="analysis-result" class="hidden mt-10 pt-10 border-t border-slate-200 dark:border-white/10 animate-pulse">
+                    <div class="flex items-center justify-center py-10">
+                        <div class="text-center">
+                            <i class="bi bi-cpu text-4xl text-primary mb-4 block"></i>
+                            <p class="text-lg font-mono">Scanning local cultural nuances...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="final-report" class="hidden mt-10 pt-10 border-t border-slate-200 dark:border-white/10">
+                    <div class="mb-8 p-5 rounded-2xl bg-primary/10 border border-primary/20">
+                        <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary mb-2">Final Decision</p>
+                        <h4 id="decision-title" class="text-2xl md:text-3xl font-extrabold">ENTER WITH ADAPTATION</h4>
+                        <p id="decision-note" class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                            Strong market potential, but positioning and packaging should be localized before launch.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+                        <div class="flex-1 space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div id="score-ring" class="w-20 h-20 rounded-full border-4 border-primary flex items-center justify-center font-bold text-2xl">
+                                    84%
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Cultural Fit Score</h4>
+                                    <p id="score-label" class="text-sm text-green-500 font-bold uppercase">Strong Potential</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <h5 class="font-bold flex items-center gap-2"><i class="bi bi-shield-check text-primary"></i> Key Recommendations</h5>
+                                <ul id="recommendation-list" class="space-y-2 text-sm text-slate-400">
+                                    <li>• White packaging may signal clinical skincare in South Korea — use softer premium tones such as beige or muted gold.</li>
+                                    <li>• Emphasize hydration and skin barrier language rather than aggressive anti-aging claims.</li>
+                                    <li>• Position between ₩45,000 and ₩60,000 to align with mid-premium local expectations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-64 p-4 rounded-xl bg-primary/5 border border-primary/20">
+                            <h5 class="text-xs font-bold uppercase mb-3 text-primary">Competitor Snapshot</h5>
+                            <div id="competitor-list" class="space-y-3">
+                                <div class="flex justify-between text-xs"><span>Sulwhasoo</span> <span class="text-slate-500">Premium</span></div>
+                                <div class="flex justify-between text-xs"><span>Innisfree</span> <span class="text-slate-500">Mass</span></div>
+                                <div class="flex justify-between text-xs"><span>Laneige</span> <span class="text-slate-500">Mid-tier</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-20">
+                <h2 class="fade-in text-3xl md:text-5xl font-bold mb-4 italic">Actionable Intelligence. No fluff.</h2>
+                <p class="fade-in text-slate-500 max-w-2xl mx-auto">We don't give you 50-page PDFs that sit in your inbox. We give you binary decisions and direct cultural shifts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="fade-in group">
+                    <div class="w-16 h-16 bg-white dark:bg-darkCard rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg group-hover:bg-primary group-hover:text-white transition-all">
+                        <i class="bi bi-1-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Define Your Product</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Tell us your price point, ingredients, and brand story. Our AI benchmarks these against 10 years of local consumer behavior data.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="fade-in group">
+                    <div class="w-16 h-16 bg-white dark:bg-darkCard rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg group-hover:bg-primary group-hover:text-white transition-all">
+                        <i class="bi bi-2-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Cultural Audit</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We flag naming issues, color taboos, and packaging risks that could lead to consumer rejection before you ship a single unit.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="fade-in group">
+                    <div class="w-16 h-16 bg-white dark:bg-darkCard rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg group-hover:bg-primary group-hover:text-white transition-all">
+                        <i class="bi bi-3-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Go/No-Go Decision</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Get a clear "Enter" or "Pivot" recommendation based on potential ROI and cultural alignment. Simple. Direct.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-50 dark:bg-black/40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="fade-in text-3xl md:text-5xl font-bold mb-4">Invest in certainty.</h2>
+                <p class="fade-in text-slate-500">Choose the depth of analysis you need for your expansion.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic -->
+                <div class="fade-in p-8 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-white/5 flex flex-col">
+                    <h4 class="font-bold text-lg mb-2">The Explorer</h4>
+                    <div class="text-4xl font-bold mb-6">$499 <span class="text-sm font-normal text-slate-500">/market</span></div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Cultural Fit Score</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Basic Naming Audit</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> 3 Local Competitors</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all">Get Started</button>
+                </div>
+                <!-- Pro -->
+                <div class="fade-in p-8 rounded-3xl bg-white dark:bg-darkCard border-2 border-primary relative flex flex-col transform scale-105 shadow-2xl shadow-primary/10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase">Most Popular</div>
+                    <h4 class="font-bold text-lg mb-2">The Entry Strategist</h4>
+                    <div class="text-4xl font-bold mb-6">$1,299 <span class="text-sm font-normal text-slate-500">/market</span></div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Everything in Explorer</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Packaging Deep Dive</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Pricing Optimization</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Ad Copy Cultural Check</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-primary text-white font-bold hover:bg-orange-600 transition-all">Select Pro</button>
+                </div>
+                <!-- Enterprise -->
+                <div class="fade-in p-8 rounded-3xl bg-white dark:bg-darkCard border border-slate-200 dark:border-white/5 flex flex-col">
+                    <h4 class="font-bold text-lg mb-2">Global Expansion</h4>
+                    <div class="text-4xl font-bold mb-6">Custom</div>
+                    <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Unlimited Markets</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> API Access for R&D</li>
+                        <li class="flex items-center gap-2"><i class="bi bi-check2 text-primary"></i> Human-in-the-loop Audit</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-slate-300 dark:border-white/20 font-bold hover:bg-slate-100 dark:hover:bg-white/5 transition-all">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="faq-item border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex justify-between items-center font-bold text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                        How accurate is the AI cultural analysis?
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 text-slate-400 text-sm border-t border-slate-200 dark:border-white/10">
+                        Our model is trained on decade-long retail data, regulatory changes, and sentiment analysis from focused beauty markets. While it's not a legal advisor, it is designed to highlight likely cultural and positioning risks before launch.
+                    </div>
+                </div>
+                <div class="faq-item border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 flex justify-between items-center font-bold text-left hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                        Does it cover fragrance ingredient restrictions?
+                        <i class="bi bi-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 py-4 text-slate-400 text-sm border-t border-slate-200 dark:border-white/10">
+                        Yes, the Entry Strategist plan includes a preliminary scan for restricted ingredients in major markets like Japan, South Korea, the EU, and the UAE.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-primary/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 italic">Ready to see through the fog?</h2>
+                    <p class="text-slate-500 mb-8">Reach out for a demo or custom consultation. We respond in under 4 hours.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <i class="bi bi-geo-alt text-primary"></i>
+                            <span>Silicon Alley, New York, NY</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="bi bi-envelope text-primary"></i>
+                            <span>hello@marketlens.ai</span>
+                        </div>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault()" class="bg-white dark:bg-darkCard p-8 rounded-3xl border border-slate-200 dark:border-white/10 shadow-xl">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase text-slate-500">Name</label>
+                            <input type="text" class="w-full bg-slate-50 dark:bg-darkBg border-none rounded-lg p-3 outline-none focus:ring-1 focus:ring-primary" placeholder="Jane Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase text-slate-500">Email</label>
+                            <input type="email" class="w-full bg-slate-50 dark:bg-darkBg border-none rounded-lg p-3 outline-none focus:ring-1 focus:ring-primary" placeholder="jane@brand.com">
+                        </div>
+                    </div>
+                    <div class="space-y-2 mb-6">
+                        <label class="text-xs font-bold uppercase text-slate-500">Message</label>
+                        <textarea rows="4" class="w-full bg-slate-50 dark:bg-darkBg border-none rounded-lg p-3 outline-none focus:ring-1 focus:ring-primary" placeholder="How can we help your expansion?"></textarea>
+                    </div>
+                    <button class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-orange-600 transition-all">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-slate-200 dark:border-white/10 bg-white dark:bg-darkBg">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-primary rounded flex items-center justify-center text-white text-[10px] font-bold">M</div>
+                <span class="text-sm font-bold tracking-tighter uppercase">Market<span class="text-primary">Lens</span></span>
+            </div>
+            <div class="text-slate-500 text-xs font-medium space-x-6">
+                <a href="#" class="hover:text-primary">Privacy Policy</a>
+                <a href="#" class="hover:text-primary">Terms of Service</a>
+                <a href="#" class="hover:text-primary">Cookie Policy</a>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="text-slate-400 hover:text-primary text-xl transition-colors"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="text-slate-400 hover:text-primary text-xl transition-colors"><i class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-xs text-slate-600 font-mono">© 2024 MarketLens AI. All rights reserved.</div>
+    </footer>
+
+    <!-- Floating Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="chat-toggle" class="w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+        <div id="chat-box" class="hidden absolute bottom-20 right-0 w-80 bg-white dark:bg-darkCard rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 overflow-hidden">
+            <div class="p-4 bg-primary text-white font-bold flex justify-between items-center">
+                <span>Lens AI Support</span>
+                <i class="bi bi-x-lg cursor-pointer" id="chat-close"></i>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-slate-100 dark:bg-darkBg p-3 rounded-lg rounded-tl-none">Hello! Thinking of expanding to a new market? Ask me anything.</div>
+            </div>
+            <div class="p-4 border-t border-slate-200 dark:border-white/10">
+                <input type="text" placeholder="Type your question..." class="w-full bg-slate-50 dark:bg-darkBg p-2 rounded outline-none text-sm">
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Theme Management
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            localStorage.setItem('theme', theme);
+        };
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = html.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Fade-in Animation on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.bi-chevron-down');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // AI Simulator Logic
+        function simulateAnalysis() {
+            const btn = document.getElementById('analyze-btn');
+            const result = document.getElementById('analysis-result');
+            const final = document.getElementById('final-report');
+            const country = document.getElementById('market-select').value;
+
+            const decisionTitle = document.getElementById('decision-title');
+            const decisionNote = document.getElementById('decision-note');
+            const scoreRing = document.getElementById('score-ring');
+            const scoreLabel = document.getElementById('score-label');
+            const recommendationList = document.getElementById('recommendation-list');
+            const competitorList = document.getElementById('competitor-list');
+
+            const marketData = {
+                "South Korea": {
+                    decision: "ENTER WITH ADAPTATION",
+                    note: "Strong demand potential, but packaging and message framing should be localized before launch.",
+                    score: "84%",
+                    label: "Strong Potential",
+                    labelClass: "text-sm text-green-500 font-bold uppercase",
+                    recommendations: [
+                        "White packaging may signal clinical skincare in South Korea — use softer premium tones such as beige or muted gold.",
+                        "Emphasize hydration and skin barrier language rather than aggressive anti-aging claims.",
+                        "Position between ₩45,000 and ₩60,000 to align with mid-premium local expectations."
+                    ],
+                    competitors: [
+                        ["Sulwhasoo", "Premium"],
+                        ["Innisfree", "Mass"],
+                        ["Laneige", "Mid-tier"]
+                    ]
+                },
+                "Japan": {
+                    decision: "ENTER WITH ADAPTATION",
+                    note: "Good fit, but the product should lean into minimalism, ritual, and subtle premium cues.",
+                    score: "79%",
+                    label: "Good Potential",
+                    labelClass: "text-sm text-green-500 font-bold uppercase",
+                    recommendations: [
+                        "In Japan, overly loud packaging can feel low-end — use clean design, restrained typography, and refined finishes.",
+                        "Position the product around ritual, craftsmanship, and everyday elegance rather than bold disruption.",
+                        "A launch price around ¥4,500–¥6,500 is more credible for premium entry than aggressive discounting."
+                    ],
+                    competitors: [
+                        ["Shiro", "Premium"],
+                        ["Muji", "Mass"],
+                        ["THREE", "Mid-tier"]
+                    ]
+                },
+                "United Arab Emirates": {
+                    decision: "ENTER",
+                    note: "High premium potential with relatively limited repositioning needed if the luxury cues are strong enough.",
+                    score: "88%",
+                    label: "Very Strong Potential",
+                    labelClass: "text-sm text-green-500 font-bold uppercase",
+                    recommendations: [
+                        "In the UAE, premium packaging should feel giftable and elevated — matte black, deep neutrals, or metallic details work better than plain white.",
+                        "Messaging should emphasize exclusivity, prestige, and sensorial experience rather than only functionality.",
+                        "A higher premium price point is more credible here; underpricing can damage perceived quality."
+                    ],
+                    competitors: [
+                        ["Kayali", "Premium"],
+                        ["Huda Beauty", "Premium"],
+                        ["Ajmal", "Mass Prestige"]
+                    ]
+                },
+                "Brazil": {
+                    decision: "ENTER WITH ADAPTATION",
+                    note: "Strong consumer openness, but fragrance intensity, climate fit, and category education matter.",
+                    score: "76%",
+                    label: "Moderate Potential",
+                    labelClass: "text-sm text-yellow-500 font-bold uppercase",
+                    recommendations: [
+                        "In Brazil, a very subtle scent profile may underperform — consumers often respond better to stronger sensorial payoff.",
+                        "Heat and humidity make texture and wear feel critical, so product claims should highlight comfort and durability.",
+                        "Position slightly above local mass-premium brands, but avoid a luxury price jump without clear differentiation."
+                    ],
+                    competitors: [
+                        ["Natura", "Mass Premium"],
+                        ["O Boticário", "Mass"],
+                        ["Granado", "Premium Heritage"]
+                    ]
+                },
+                "Germany": {
+                    decision: "HIGH RISK — REPOSITION BEFORE ENTRY",
+                    note: "The concept can work, but trust, efficacy proof, and ingredient transparency need to be much stronger first.",
+                    score: "68%",
+                    label: "Higher Risk",
+                    labelClass: "text-sm text-red-500 font-bold uppercase",
+                    recommendations: [
+                        "German consumers expect clarity and proof — vague premium language without functional evidence may feel superficial.",
+                        "Packaging should communicate transparency, ingredient credibility, and quality control rather than only lifestyle appeal.",
+                        "A safer entry route is to test through niche retail or D2C before wider rollout."
+                    ],
+                    competitors: [
+                        ["Weleda", "Natural Mass"],
+                        ["Dr. Hauschka", "Premium Natural"],
+                        ["Nivea", "Mass"]
+                    ]
+                }
+            };
+
+            const selected = marketData[country] || marketData["South Korea"];
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="bi bi-arrow-repeat animate-spin"></i> Processing...';
+            result.classList.remove('hidden');
+            final.classList.add('hidden');
+
+            setTimeout(() => {
+                decisionTitle.textContent = selected.decision;
+                decisionNote.textContent = selected.note;
+                scoreRing.textContent = selected.score;
+                scoreLabel.textContent = selected.label;
+                scoreLabel.className = selected.labelClass;
+
+                recommendationList.innerHTML = selected.recommendations
+                    .map(item => `<li>• ${item}</li>`)
+                    .join('');
+
+                competitorList.innerHTML = selected.competitors
+                    .map(([name, tier]) => `
+                        <div class="flex justify-between text-xs">
+                            <span>${name}</span>
+                            <span class="text-slate-500">${tier}</span>
+                        </div>
+                    `)
+                    .join('');
+
+                result.classList.add('hidden');
+                final.classList.remove('hidden');
+                btn.disabled = false;
+                btn.innerHTML = 'Analyze Market Entry';
+
+                final.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 3000);
+        }
+
+        // Chat Widget Logic
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatBox = document.getElementById('chat-box');
+        const chatClose = document.getElementById('chat-close');
+
+        chatToggle.addEventListener('click', () => chatBox.classList.toggle('hidden'));
+        chatClose.addEventListener('click', () => chatBox.classList.add('hidden'));
+
+        // Handle form submissions silently
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Success! Our strategy team will reach out shortly.');
+                form.reset();
+            });
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
